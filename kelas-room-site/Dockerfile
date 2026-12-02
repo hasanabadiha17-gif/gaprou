@@ -5,7 +5,7 @@ COPY . /tmp/package
 RUN cat /tmp/package/bundle.chunk-* > /tmp/archive.b64 \
  && base64 -d /tmp/archive.b64 > /tmp/archive.zip \
  && unzip /tmp/archive.zip -d /tmp/bundle \
- && unzip /tmp/bundle/project.zip -d /app \
+ && unzip /tmp/bundle/kelas-room-app.zip -d /app \
  && npm install --omit=dev \
  && mkdir -p /tmp/kelas-data
 ENV NODE_ENV=production
