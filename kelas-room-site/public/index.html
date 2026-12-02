@@ -1,1 +1,149 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17172f"><title>کلاس‌روم | آموزش آنلاین</title><link rel="stylesheet" href="/style.css"></head><body><aside><div class="brand"><b>ک</b><span>کلاس‌روم<small>یادگیری، بدون مرز</small></span></div><p class="muted">فضای آموزشی</p><nav><button class="active">▦　داشبورد</button><button id="navClasses">▣　کلاس‌های من</button><button id="navCal">▦　تقویم آموزشی</button><button id="navTasks">☷　تکالیف و فعالیت‌ها</button></nav><div class="tip">✦ <b>همیشه در مسیر یادگیری</b><p>کلاس‌ها و گفتگوهایت را یک‌جا مدیریت کن.</p></div><div class="user"><i>م</i><span id="who">مهمان<small>کاربر کلاس‌روم</small></span><button id="logout">↪</button></div></aside><main><header><div><small>فضای آموزشی　/　داشبورد</small><h1>داشبورد</h1></div><div class="actions"><button id="login" class="ghost">ورود به حساب</button><button id="create" class="solid">＋ ساخت کلاس</button></div></header><section class="hero"><small>● محیط یادگیری آنلاین شما</small><h2>یادگیری بزرگ، از یک کلاس شروع می‌شود.</h2><p>کلاس‌ها را مدیریت کن، با مدرس و هم‌کلاسی‌ها در ارتباط باش و در لحظه به جلسه بپیوند.</p><button id="join">پیوستن به کلاس　←</button><span class="hero-art">✦<i>◈</i><b>● ● ●</b></span></section><section class="stats"><article><small>کلاس‌های فعال</small><b id="count">۳</b><em>فضای آموزشی شما</em></article><article><small>جلسات پیش‌رو</small><b>۳</b><em>در برنامه این هفته</em></article><article><small>ساعت یادگیری</small><b>۱۲٫۵</b><em>در این ماه</em></article><article><small>فعالیت‌های انجام‌شده</small><b>۱۸</b><em>تکالیف و تمرین‌ها</em></article></section><div class="columns"><section class="panel"><div class="heading"><div><h3>کلاس‌های من</h3><small>به فضای آموزشی خودت دسترسی داشته باش</small></div><button id="all">همه کلاس‌ها ←</button></div><div id="classes">در حال بارگذاری…</div></section><section class="panel"><div class="heading"><div><h3>تابلوی اعلانات</h3><small>آخرین گفتگوهای آموزشی</small></div><label>● زنده</label></div><form id="post"><input id="message" placeholder="پیام یا اطلاعیه‌ای بنویس…"><button>↑</button></form><div id="posts"></div><div class="next"><h3>جلسه بعدی</h3><p>زیست‌شناسی · امروز ساعت ۱۲:۰۰</p><button id="quick">ورود به کلاس ↗</button></div></section></div><footer>© ۲۰۲۶ کلاس‌روم · فضای یادگیری آنلاین</footer></main><div id="modal" class="modal"><div class="dialog"><button class="x" id="close">×</button><div id="body"></div></div></div><div id="toast"></div><script src="/app.js"></script><script src="/actions.js"></script></body></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#29234f">
+  <meta name="description" content="کلاس‌روم؛ فضای حرفه‌ای برگزاری و مدیریت کلاس‌های آنلاین">
+  <title>کلاس‌روم | فضای کلاس آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><img src="/logo.webp" alt="لوگوی کلاس‌روم"></div>
+      <div class="brand-name"><strong>کلاس‌روم</strong><small>یادگیری، بدون مرز</small></div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="بستن فهرست">×</button>
+    </div>
+
+    <div class="side-label">منوی اصلی</div>
+    <nav class="main-nav" aria-label="منوی اصلی">
+      <button class="nav-link active" data-nav="home"><span class="nav-icon">⌂</span><span>خانه</span></button>
+      <button class="nav-link" data-nav="classes"><span class="nav-icon">▦</span><span>کلاس‌های من</span><span class="nav-badge" id="navClassCount">۰</span></button>
+      <button class="nav-link" data-nav="meetings"><span class="nav-icon">◉</span><span>جلسات آنلاین</span></button>
+      <div class="nav-separator"></div>
+      <button class="nav-link" data-nav="calendar"><span class="nav-icon">▣</span><span>تقویم آموزشی</span></button>
+      <button class="nav-link" data-nav="tasks"><span class="nav-icon">☷</span><span>تکالیف و فعالیت‌ها</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-card">
+        <div class="help-symbol">?</div>
+        <div><strong>شروع کار ساده است</strong><p>برای ورود به کلاس، کد اختصاصی را وارد کن.</p></div>
+        <button id="helpBtn" class="help-link">راهنمای شروع <span>←</span></button>
+      </div>
+      <div class="user-area">
+        <div class="user-avatar" id="avatar">م</div>
+        <div class="user-details"><strong id="who">مهمان</strong><small id="roleCaption">برای شروع وارد حساب شو</small></div>
+        <button id="logout" class="logout-btn" title="خروج از حساب" aria-label="خروج از حساب" hidden>↪</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button class="menu-toggle" id="menuToggle" aria-label="باز کردن فهرست">☰</button>
+        <div><div class="breadcrumb">فضای آموزشی <span>/</span> خانه</div><h1>خانه</h1></div>
+      </div>
+      <div class="topbar-actions">
+        <div class="topbar-note"><span class="status-dot"></span> فضای اختصاصی آموزش آنلاین</div>
+        <button id="login" class="button button-outline"><span class="button-icon">↪</span> ورود به حساب</button>
+        <button id="create" class="button button-primary"><span class="button-icon">＋</span> ساخت کلاس</button>
+      </div>
+    </header>
+
+    <section class="welcome-banner">
+      <div class="welcome-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> به فضای یادگیری خودت خوش آمدی</div>
+        <h2>کلاس آنلاین،<br><span>با تجربه‌ای بهتر.</span></h2>
+        <p>کلاس بساز، با کد اختصاصی وارد فضای آموزشی شو و جلسه‌هایت را در یک محیط یکپارچه برگزار کن.</p>
+        <div class="welcome-actions">
+          <button id="heroCreate" class="button button-light"><span>＋</span> ساخت کلاس جدید</button>
+          <button id="join" class="button button-glass"><span>↗</span> پیوستن با کد کلاس</button>
+        </div>
+        <div class="banner-footnote"><span class="footnote-check">✓</span> ساده برای دانش‌آموز، کامل برای مدرس و مدیر</div>
+      </div>
+
+      <div class="welcome-visual" aria-hidden="true">
+        <div class="visual-orbit orbit-a"></div>
+        <div class="visual-orbit orbit-b"></div>
+        <div class="visual-glow"></div>
+        <div class="learning-window">
+          <div class="window-head"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-live"><b></b> کلاس آنلاین</span></div>
+          <div class="window-screen">
+            <div class="screen-person person-one"><span></span></div>
+            <div class="screen-person person-two"><span></span></div>
+            <div class="screen-person person-three"><span></span></div>
+            <div class="screen-note"><b>LIVE</b><span>جلسه آموزشی</span></div>
+          </div>
+          <div class="window-controls"><i>▣</i><i>◉</i><i>▰</i><i>⌕</i><span></span><i class="control-end">●</i></div>
+        </div>
+        <div class="floating-book"><span>✦</span><b>آموزش</b><small>همیشه در دسترس</small></div>
+        <div class="floating-play">▶</div>
+        <div class="floating-orb"></div>
+      </div>
+    </section>
+
+    <section class="quick-section">
+      <div class="section-heading"><div><span class="section-kicker">شروع سریع</span><h2>چه کاری می‌خواهی انجام بدهی؟</h2></div><p>همه ابزارهای اصلی، در دسترس و روشن</p></div>
+      <div class="quick-grid">
+        <button class="quick-card quick-create" id="shortcutCreate">
+          <span class="quick-icon">＋</span><span class="quick-arrow">↖</span>
+          <strong>ساخت کلاس جدید</strong><small>یک فضای آموزشی تازه ایجاد کن و کد ورود بگیر.</small>
+          <span class="quick-link">شروع ساخت کلاس <b>←</b></span>
+        </button>
+        <button class="quick-card quick-join" id="shortcutJoin">
+          <span class="quick-icon">⇥</span><span class="quick-arrow">↖</span>
+          <strong>پیوستن به کلاس</strong><small>با کدی که مدرس در اختیارت گذاشته وارد شو.</small>
+          <span class="quick-link">ورود با کد کلاس <b>←</b></span>
+        </button>
+        <button class="quick-card quick-live" id="shortcutLive">
+          <span class="quick-icon">◉</span><span class="quick-arrow">↖</span>
+          <strong>ورود به جلسه آنلاین</strong><small>پس از انتخاب کلاس، به اتاق گفت‌وگوی زنده برو.</small>
+          <span class="quick-link">رفتن به جلسه‌ها <b>←</b></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="workspace-panel classes-panel" id="classesPanel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">فضای آموزشی من</span><h2>کلاس‌های من</h2><p>کلاس‌هایی که ساخته‌ای یا به آن‌ها پیوسته‌ای</p></div>
+          <div class="panel-count"><strong id="classCount">۰</strong><span>کلاس</span></div>
+        </div>
+        <div id="classes" class="class-list">
+          <div class="loading-state"><span class="loader"></span> در حال دریافت اطلاعات...</div>
+        </div>
+      </section>
+
+      <section class="workspace-panel guide-panel">
+        <div class="guide-head"><span class="guide-icon">✦</span><div><span class="section-kicker">راهنمای استفاده</span><h2>از اینجا شروع کن</h2></div></div>
+        <div class="guide-step"><span class="step-number">۱</span><div><strong>نقش خودت را مشخص کن</strong><p>دانش‌آموز، مدرس یا مدیر؛ با حساب مناسب وارد شو.</p></div></div>
+        <div class="guide-step"><span class="step-number">۲</span><div><strong>کلاس را بساز یا وارد شو</strong><p>مدرس کلاس می‌سازد و کد را با دانش‌آموزان به اشتراک می‌گذارد.</p></div></div>
+        <div class="guide-step"><span class="step-number">۳</span><div><strong>جلسه را آغاز کن</strong><p>از داخل کارت کلاس، وارد اتاق آنلاین شو.</p></div></div>
+        <div class="guide-bottom"><span>آموزش در یک محیط منظم و یکپارچه</span><span class="guide-decoration">✧</span></div>
+      </section>
+    </section>
+
+    <footer class="footer"><div class="footer-brand"><img src="/logo.webp" alt=""><strong>کلاس‌روم</strong></div><span>محیطی برای آموزش، تعامل و یادگیری آنلاین</span><span>© ۲۰۲۶</span></footer>
+  </main>
+</div>
+
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="dialog">
+    <button class="dialog-close" id="close" aria-label="بستن پنجره">×</button>
+    <div id="body"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+<script src="/actions.js"></script>
+</body>
+</html>
